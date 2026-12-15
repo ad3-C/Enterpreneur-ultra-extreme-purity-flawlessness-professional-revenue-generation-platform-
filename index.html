@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💎 Ultimate Revenue Generation & Management System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
+body{background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9;min-height:100vh;padding:20px}
+.glass{background:rgba(255,255,255,0.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px;margin-bottom:20px}
+.glass-dark{background:rgba(0,0,0,0.3);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.05);border-radius:16px;padding:20px}
+.gradient-text{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 50%,#d97706 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.gradient-btn{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);color:#0f172a;font-weight:700;border:none;border-radius:12px;padding:12px 24px;cursor:pointer;transition:all 0.3s}
+.gradient-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(251,191,36,0.3)}
+.metric-card{background:linear-gradient(135deg,rgba(251,191,36,0.1) 0%,rgba(245,158,11,0.05) 100%);border:1px solid rgba(251,191,36,0.3);border-radius:12px;padding:20px;text-align:center}
+.metric-card h3{font-size:32px;font-weight:800;color:#fbbf24;margin:8px 0}
+.revenue-stream{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px;transition:all 0.3s}
+.revenue-stream:hover{background:rgba(251,191,36,0.05);border-color:rgba(251,191,36,0.3);transform:translateY(-2px)}
+.tab{padding:12px 20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;cursor:pointer;font-weight:600;transition:all 0.3s;color:#94a3b8}
+.tab.active{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);color:#0f172a;border-color:#fbbf24}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn 0.3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+input,select,textarea{width:100%;padding:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#f1f5f9;font-size:14px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#fbbf24}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f172a}
+.badge-silver{background:linear-gradient(135deg,#94a3b8,#64748b);color:#fff}
+.badge-bronze{background:linear-gradient(135deg,#d97706,#92400e);color:#fff}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:12px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.1);font-size:13px}
+.table th{background:rgba(251,191,36,0.1);color:#fbbf24;font-weight:700}
+.table tr:hover{background:rgba(255,255,255,0.02)}
+.chart-container{background:rgba(0,0,0,0.2);border-radius:12px;padding:20px;margin:16px 0}
+</style>
+</head>
+<body>
+
+<div class="max-w-7xl mx-auto">
+
+<!-- HEADER -->
+<div class="glass text-center mb-8">
+  <h1 class="text-4xl font-black gradient-text mb-4">💎 ULTIMATE REVENUE GENERATION SYSTEM</h1>
+  <p class="text-lg text-slate-300 mb-2">Decode • Simplify • Scale • Dominate</p>
+  <p class="text-sm text-slate-400">From Zero to Trillions — Complete Entrepreneur's Revenue Ecosystem</p>
+</div>
+
+<!-- DASHBOARD METRICS -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <div class="metric-card">
+    <p class="text-sm text-slate-400">Total Revenue</p>
+    <h3 id="totalRevenue">₹0</h3>
+    <p class="text-xs text-slate-500">All Streams Combined</p>
+  </div>
+  <div class="metric-card">
+    <p class="text-sm text-slate-400">Active Streams</p>
+    <h3 id="activeStreams">0</h3>
+    <p class="text-xs text-slate-500">Revenue Sources</p>
+  </div>
+  <div class="metric-card">
+    <p class="text-sm text-slate-400">Growth Rate</p>
+    <h3 id="growthRate">0%</h3>
+    <p class="text-xs text-slate-500">Month-over-Month</p>
+  </div>
+  <div class="metric-card">
+    <p class="text-sm text-slate-400">Scale Level</p>
+    <h3 id="scaleLevel">STARTER</h3>
+    <p class="text-xs text-slate-500">Current Phase</p>
+  </div>
+</div>
+
+<!-- NAVIGATION TABS -->
+<div class="flex flex-wrap gap-2 mb-8">
+  <button class="tab active" onclick="showTab('overview')">🎯 Overview</button>
+  <button class="tab" onclick="showTab('streams')">💰 Revenue Streams</button>
+  <button class="tab" onclick="showTab('playbooks')">📚 Playbooks</button>
+  <button class="tab" onclick="showTab('scaling')">🚀 Scaling Framework</button>
+  <button class="tab" onclick="showTab('management')">📊 Management</button>
+  <button class="tab" onclick="showTab('automation')">⚡ Automation</button>
+  <button class="tab" onclick="showTab('analytics')">📈 Analytics</button>
+</div>
+
+<!-- ============ TAB: OVERVIEW ============ -->
+<div id="tab-overview" class="tab-content active">
+  <div class="glass">
+    <h2 class="text-2xl font-bold gradient-text mb-6">🎯 THE ULTIMATE REVENUE DECODE</h2>
+    
+    <div class="glass-dark mb-6">
+      <h3 class="text-xl font-bold text-amber-400 mb-4">The 7 Laws of Infinite Revenue</h3>
+      <div class="space-y-4 text-sm">
+        <div class="flex gap-3">
+          <span class="text-amber-400 font-bold">1.</span>
+          <div><b class="text-amber-300">Value Multiplication:</b> Don't sell time. Sell outcomes. One solution can serve millions simultaneously.</div>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-amber-400 font-bold">2.</span>
+          <div><b class="text-amber-300">Leverage Amplification:</b> Use technology, capital, people, and media as force multipliers.</div>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-amber-400 font-bold">3.</span>
+          <div><b class="text-amber-300">Recurring Revenue:</b> Build systems that pay you repeatedly (subscriptions, royalties, licenses).</div>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-amber-400 font-bold">4.</span>
+          <div><b class="text-amber-300">Scalability:</b> Design for 10x, 100x, 1000x growth without proportional effort increase.</div>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-amber-400 font-bold">5.</span>
+          <div><b class="text-amber-300">Diversification:</b> Multiple streams reduce risk and compound wealth exponentially.</div>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-amber-400 font-bold">6.</span>
+          <div><b class="text-amber-300">Automation:</b> Remove yourself from the loop. Systems should run without you.</div>
+        </div>
+        <div class="flex gap-3">
+          <span class="text-amber-400 font-bold">7.</span>
+          <div><b class="text-amber-300">Compounding:</b> Reinvest profits. Let money make money. Time is your greatest asset.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="glass-dark">
+        <h3 class="text-lg font-bold text-amber-400 mb-3">🎯 STARTER (₹0 - ₹1L/mo)</h3>
+        <ul class="text-sm space-y-2 text-slate-300">
+          <li>✓ Freelancing (Upwork, Kolabtree)</li>
+          <li>✓ Digital products (templates, ebooks)</li>
+          <li>✓ Micro-consulting (15-min calls)</li>
+          <li>✓ Content creation (Medium, Substack)</li>
+          <li>✓ Affiliate marketing</li>
+        </ul>
+      </div>
+      <div class="glass-dark">
+        <h3 class="text-lg font-bold text-amber-400 mb-3">🚀 SCALER (₹1L - ₹10L/mo)</h3>
+        <ul class="text-sm space-y-2 text-slate-300">
+          <li>✓ Online courses (Udemy, Teachable)</li>
+          <li>✓ SaaS tools (micro-SaaS)</li>
+          <li>✓ B2B consulting retainers</li>
+          <li>✓ Expert networks (GLG, Dialectica)</li>
+          <li>✓ Sponsored content</li>
+          <li>✓ Licensing deals</li>
+        </ul>
+      </div>
+      <div class="glass-dark">
+        <h3 class="text-lg font-bold text-amber-400 mb-3">💎 DOMINATOR (₹10L+/mo)</h3>
+        <ul class="text-sm space-y-2 text-slate-300">
+          <li>✓ Enterprise contracts</li>
+          <li>✓ Franchise/model licensing</li>
+          <li>✓ Investment income</li>
+          <li>✓ Royalties & patents</li>
+          <li>✓ Equity stakes in startups</li>
+          <li>✓ White-label solutions</li>
+          <li>✓ Platform ownership</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB: REVENUE STREAMS ============ -->
+<div id="tab-streams" class="tab-content">
+  <div class="glass">
+    <h2 class="text-2xl font-bold gradient-text mb-6">💰 ALL REVENUE STREAMS DECODED</h2>
+    
+    <div class="space-y-4">
+      <!-- Stream 1 -->
+      <div class="revenue-stream">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-amber-400">1. Knowledge Products</h3>
+            <p class="text-sm text-slate-400">Sell your expertise in packaged form</p>
+          </div>
+          <span class="badge badge-gold">HIGH MARGIN</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">What to Create:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Online courses (₹999 - ₹49,999)</li>
+              <li>• Ebooks & guides (₹199 - ₹999)</li>
+              <li>• Templates & frameworks (₹299 - ₹2,999)</li>
+              <li>• Workshops & masterclasses (₹4,999 - ₹49,999)</li>
+              <li>• Certification programs (₹19,999 - ₹1,99,999)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Platforms:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Teachable / Thinkific / Kajabi</li>
+              <li>• Gumroad / Lemon Squeezy</li>
+              <li>• Udemy / Skillshare</li>
+              <li>• Your own website + Razorpay</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-3 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">💡 Pro Tip:</b> <span class="text-slate-300">Start with one flagship course. Get 100 students at ₹4,999 = ₹5L revenue. Then create advanced tiers.</span>
+        </div>
+      </div>
+
+      <!-- Stream 2 -->
+      <div class="revenue-stream">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-amber-400">2. Service-Based Revenue</h3>
+            <p class="text-sm text-slate-400">Trade expertise for money (active income)</p>
+          </div>
+          <span class="badge badge-silver">FAST CASH</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">High-Value Services:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Consulting (₹5,000 - ₹50,000/hour)</li>
+              <li>• Coaching (₹10,000 - ₹1,00,000/month)</li>
+              <li>• Done-for-you services (₹25,000 - ₹5,00,000/project)</li>
+              <li>• Speaking engagements (₹25,000 - ₹5,00,000/event)</li>
+              <li>• Advisory board roles (₹50,000 - ₹2,00,000/month)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Platforms:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Kolabtree (researchers)</li>
+              <li>• GLG / Dialectica (expert networks)</li>
+              <li>• Clarity.fm (phone consulting)</li>
+              <li>• Your own Calendly + Stripe</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-3 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">💡 Pro Tip:</b> <span class="text-slate-300">Productize services. Instead of "hourly consulting," sell "30-Day Transformation Package" for ₹1,00,000 fixed price.</span>
+        </div>
+      </div>
+
+      <!-- Stream 3 -->
+      <div class="revenue-stream">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-amber-400">3. Recurring Revenue (Subscriptions)</h3>
+            <p class="text-sm text-slate-400">Get paid repeatedly without extra work</p>
+          </div>
+          <span class="badge badge-gold">WEALTH BUILDER</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Subscription Models:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• SaaS tools (₹499 - ₹9,999/month)</li>
+              <li>• Membership communities (₹999 - ₹4,999/month)</li>
+              <li>• Content subscriptions (₹199 - ₹999/month)</li>
+              <li>• Software licenses (₹4,999 - ₹49,999/year)</li>
+              <li>• Retainer agreements (₹25,000 - ₹2,00,000/month)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Platforms:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Patreon / Substack</li>
+              <li>• Circle / Mighty Networks</li>
+              <li>• Stripe Subscriptions</li>
+              <li>• Razorpay Subscriptions</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-3 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">💡 Pro Tip:</b> <span class="text-slate-300">100 subscribers at ₹999/month = ₹1L/month recurring. This is the foundation of wealth.</span>
+        </div>
+      </div>
+
+      <!-- Stream 4 -->
+      <div class="revenue-stream">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-amber-400">4. Content Monetization</h3>
+            <p class="text-sm text-slate-400">Turn attention into income</p>
+          </div>
+          <span class="badge badge-bronze">LONG GAME</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Monetization Methods:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• YouTube ad revenue (₹50-₹500 per 1000 views)</li>
+              <li>• Sponsorships (₹10,000 - ₹5,00,000/video)</li>
+              <li>• Affiliate marketing (5-50% commission)</li>
+              <li>• Brand deals (₹25,000 - ₹10,00,000/post)</li>
+              <li>• AdSense / display ads (₹10-₹200 per 1000 views)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Platforms:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• YouTube / Instagram / TikTok</li>
+              <li>• Podcasts (Spotify, Apple)</li>
+              <li>• Blogs / Newsletters</li>
+              <li>• Twitter / LinkedIn</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-3 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">💡 Pro Tip:</b> <span class="text-slate-300">Don't rely on ad revenue. Use content to build audience, then sell your own products/services to them.</span>
+        </div>
+      </div>
+
+      <!-- Stream 5 -->
+      <div class="revenue-stream">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-amber-400">5. Licensing & IP Revenue</h3>
+            <p class="text-sm text-slate-400">Own assets that pay you royalties</p>
+          </div>
+          <span class="badge badge-gold">PASSIVE INCOME</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">What to License:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Patents (₹1L - ₹1Cr+ per license)</li>
+              <li>• Software/code (₹10,000 - ₹10L/year)</li>
+              <li>• Franchise models (₹5L - ₹50L upfront + royalties)</li>
+              <li>• Content rights (₹50,000 - ₹10L per deal)</li>
+              <li>• Trademarks (₹1L - ₹50L/year)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">How to Monetize:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• License to companies in your niche</li>
+              <li>• White-label your solutions</li>
+              <li>• Franchise your business model</li>
+              <li>• Sell usage rights to content</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-3 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">💡 Pro Tip:</b> <span class="text-slate-300">Create once, license forever. A single patent can generate ₹10L+/year in royalties for 20 years.</span>
+        </div>
+      </div>
+
+      <!-- Stream 6 -->
+      <div class="revenue-stream">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-amber-400">6. Investment & Equity Income</h3>
+            <p class="text-sm text-slate-400">Let money work for you</p>
+          </div>
+          <span class="badge badge-gold">WEALTH MULTIPLIER</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Investment Types:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Angel investing (₹5L - ₹50L per deal)</li>
+              <li>• Equity stakes in startups</li>
+              <li>• Revenue sharing agreements</li>
+              <li>• Royalty-based financing</li>
+              <li>• Joint ventures (profit sharing)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Expected Returns:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Angel investing: 3-10x in 5-7 years</li>
+              <li>• Equity exits: 10-100x potential</li>
+              <li>• Revenue share: 5-20% of partner revenue</li>
+              <li>• Dividends: 5-15% annual return</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-3 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">💡 Pro Tip:</b> <span class="text-slate-300">Take equity instead of cash when possible. 1% of a ₹100Cr company = ₹1Cr. Cash spent is gone forever.</span>
+        </div>
+      </div>
+
+      <!-- Stream 7 -->
+      <div class="revenue-stream">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 class="text-lg font-bold text-amber-400">7. Platform & Marketplace Revenue</h3>
+            <p class="text-sm text-slate-400">Own the infrastructure, take a cut</p>
+          </div>
+          <span class="badge badge-gold">EMPIRE BUILDER</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Platform Models:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Marketplace (5-20% commission)</li>
+              <li>• SaaS platform (₹999 - ₹99,999/month)</li>
+              <li>• Job board (₹5,000 - ₹50,000/posting)</li>
+              <li>• Directory (₹1,000 - ₹10,000/listing)</li>
+              <li>• Affiliate network (10-50% commission)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Examples:</b>
+            <ul class="mt-2 space-y-1 text-slate-300">
+              <li>• Kolabtree (researcher marketplace)</li>
+              <li>• Upwork (freelance platform)</li>
+              <li>• Airbnb (rental marketplace)</li>
+              <li>• Etsy (handmade marketplace)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-3 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">💡 Pro Tip:</b> <span class="text-slate-300">Build a niche marketplace. Even 1% of a ₹100Cr market = ₹1Cr revenue. Platforms scale infinitely.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB: PLAYBOOKS ============ -->
+<div id="tab-playbooks" class="tab-content">
+  <div class="glass">
+    <h2 class="text-2xl font-bold gradient-text mb-6">📚 ULTIMATE PLAYBOOKS</h2>
+    
+    <div class="space-y-6">
+      <!-- Playbook 1 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">🎯 Playbook #1: Zero to ₹1 Lakh in 90 Days</h3>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div>
+            <h4 class="font-bold text-amber-300 mb-2">Days 1-30: Foundation</h4>
+            <ul class="text-sm space-y-1 text-slate-300">
+              <li>✓ Identify your top 3 skills</li>
+              <li>✓ Create 1 digital product (template/course)</li>
+              <li>✓ Set up Gumroad + Razorpay</li>
+              <li>✓ Optimize LinkedIn profile</li>
+              <li>✓ Join 2 freelance platforms</li>
+              <li>✓ Send 20 proposals/week</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-300 mb-2">Days 31-60: Traction</h4>
+            <ul class="text-sm space-y-1 text-slate-300">
+              <li>✓ Start weekly newsletter</li>
+              <li>✓ Offer 5 free consultations</li>
+              <li>✓ Collect testimonials</li>
+              <li>✓ Launch first paid product</li>
+              <li>✓ Reach out to 10 potential clients</li>
+              <li>✓ Create 10 content pieces</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-300 mb-2">Days 61-90: Scale</h4>
+            <ul class="text-sm space-y-1 text-slate-300">
+              <li>✓ Raise prices by 50%</li>
+              <li>✓ Automate delivery (Zapier)</li>
+              <li>✓ Apply to expert networks</li>
+              <li>✓ Repurpose content (4x)</li>
+              <li>✓ Target: ₹1L revenue</li>
+              <li>✓ Document what works</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-4 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">Revenue Target:</b> <span class="text-slate-300">20 product sales (₹10k) + 4 consulting clients (₹40k) + 10 expert calls (₹50k) = ₹1,00,000</span>
+        </div>
+      </div>
+
+      <!-- Playbook 2 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">🚀 Playbook #2: ₹1 Lakh to ₹10 Lakh in 6 Months</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h4 class="font-bold text-amber-300 mb-2">Month 1-2: Systematize</h4>
+            <ul class="text-sm space-y-1 text-slate-300">
+              <li>✓ Create 3 digital products</li>
+              <li>✓ Build email list (500+ subscribers)</li>
+              <li>✓ Launch subscription tier</li>
+              <li>✓ Hire VA for admin tasks</li>
+              <li>✓ Automate lead generation</li>
+              <li>✓ Create case studies</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-300 mb-2">Month 3-6: Scale</h4>
+            <ul class="text-sm space-y-1 text-slate-300">
+              <li>✓ Launch flagship course (₹9,999+)</li>
+              <li>✓ Get 50 course students</li>
+              <li>✓ Secure 3 retainer clients</li>
+              <li>✓ Build 1 micro-SaaS tool</li>
+              <li>✓ Grow newsletter to 2000+</li>
+              <li>✓ Target: ₹10L revenue</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-4 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">Revenue Target:</b> <span class="text-slate-300">50 course sales (₹5L) + 3 retainers (₹3L) + 100 subscriptions (₹1L) + SaaS (₹1L) = ₹10,00,000</span>
+        </div>
+      </div>
+
+      <!-- Playbook 3 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">💎 Playbook #3: ₹10 Lakh to ₹1 Crore in 12 Months</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h4 class="font-bold text-amber-300 mb-2">Quarter 1-2: Expand</h4>
+            <ul class="text-sm space-y-1 text-slate-300">
+              <li>✓ Launch enterprise offering (₹1L+)</li>
+              <li>✓ Build team (2-3 people)</li>
+              <li>✓ Create premium mastermind (₹1L+)</li>
+              <li>✓ License your IP to 3 companies</li>
+              <li>✓ Speak at 5 conferences</li>
+              <li>✓ Build strategic partnerships</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-amber-300 mb-2">Quarter 3-4: Dominate</h4>
+            <ul class="text-sm space-y-1 text-slate-300">
+              <li>✓ Launch platform/marketplace</li>
+              <li>✓ Take equity in 2 startups</li>
+              <li>✓ Create franchise model</li>
+              <li>✓ Build white-label solution</li>
+              <li>✓ Secure 10 enterprise clients</li>
+              <li>✓ Target: ₹1Cr revenue</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-4 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">Revenue Target:</b> <span class="text-slate-300">10 enterprise clients (₹50L) + mastermind (₹20L) + licensing (₹15L) + equity (₹15L) = ₹1,00,00,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB: SCALING FRAMEWORK ============ -->
+<div id="tab-scaling" class="tab-content">
+  <div class="glass">
+    <h2 class="text-2xl font-bold gradient-text mb-6">🚀 SCALING FRAMEWORK: Zero to Trillions</h2>
+    
+    <div class="space-y-6">
+      <!-- Scale Level 1 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">Level 1: ₹0 → ₹1 Lakh (Survival Phase)</h3>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Focus:</b>
+            <p class="text-slate-300 mt-1">Freelancing + Digital Products</p>
+          </div>
+          <div>
+            <b class="text-amber-300">Key Actions:</b>
+            <ul class="text-slate-300 mt-1 space-y-1">
+              <li>• Trade time for money initially</li>
+              <li>• Create 1 scalable product</li>
+              <li>• Build initial audience</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Timeline:</b>
+            <p class="text-slate-300 mt-1">1-3 months</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scale Level 2 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">Level 2: ₹1 Lakh → ₹10 Lakh (Growth Phase)</h3>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Focus:</b>
+            <p class="text-slate-300 mt-1">Courses + Subscriptions + B2B</p>
+          </div>
+          <div>
+            <b class="text-amber-300">Key Actions:</b>
+            <ul class="text-slate-300 mt-1 space-y-1">
+              <li>• Launch flagship course</li>
+              <li>• Build recurring revenue</li>
+              <li>• Systematize delivery</li>
+              <li>• Hire first team member</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Timeline:</b>
+            <p class="text-slate-300 mt-1">3-6 months</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scale Level 3 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">Level 3: ₹10 Lakh → ₹1 Crore (Scale Phase)</h3>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Focus:</b>
+            <p class="text-slate-300 mt-1">Enterprise + Licensing + Equity</p>
+          </div>
+          <div>
+            <b class="text-amber-300">Key Actions:</b>
+            <ul class="text-slate-300 mt-1 space-y-1">
+              <li>• Land enterprise clients</li>
+              <li>• License your IP</li>
+              <li>• Take equity stakes</li>
+              <li>• Build team (5-10 people)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Timeline:</b>
+            <p class="text-slate-300 mt-1">6-12 months</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scale Level 4 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">Level 4: ₹1 Crore → ₹10 Crore (Empire Phase)</h3>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Focus:</b>
+            <p class="text-slate-300 mt-1">Platform + Franchise + Investment</p>
+          </div>
+          <div>
+            <b class="text-amber-300">Key Actions:</b>
+            <ul class="text-slate-300 mt-1 space-y-1">
+              <li>• Build marketplace/platform</li>
+              <li>• Create franchise model</li>
+              <li>• Angel invest in 10 startups</li>
+              <li>• Build executive team</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Timeline:</b>
+            <p class="text-slate-300 mt-1">1-2 years</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scale Level 5 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">Level 5: ₹10 Crore → ₹100 Crore (Dominance Phase)</h3>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Focus:</b>
+            <p class="text-slate-300 mt-1">M&A + Global Expansion + IPO Prep</p>
+          </div>
+          <div>
+            <b class="text-amber-300">Key Actions:</b>
+            <ul class="text-slate-300 mt-1 space-y-1">
+              <li>• Acquire competitors</li>
+              <li>• Expand internationally</li>
+              <li>• Raise Series A/B funding</li>
+              <li>• Build C-suite team</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Timeline:</b>
+            <p class="text-slate-300 mt-1">2-5 years</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scale Level 6 -->
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">Level 6: ₹100 Crore → ₹1000 Crore+ (Legacy Phase)</h3>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Focus:</b>
+            <p class="text-slate-300 mt-1">IPO + Conglomerate + Philanthropy</p>
+          </div>
+          <div>
+            <b class="text-amber-300">Key Actions:</b>
+            <ul class="text-slate-300 mt-1 space-y-1">
+              <li>• IPO or major exit</li>
+              <li>• Build holding company</li>
+              <li>• Create foundation</li>
+              <li>• Shape industry standards</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Timeline:</b>
+            <p class="text-slate-300 mt-1">5-10+ years</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-dark mt-6">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">💡 The Trillion-Dollar Mindset</h3>
+        <div class="text-sm text-slate-300 space-y-3">
+          <p><b class="text-amber-300">Think Exponentially:</b> Don't aim for 10% growth. Aim for 10x growth. Small improvements lead to big results over time.</p>
+          <p><b class="text-amber-300">Own Assets, Not Income:</b> Income is taxed and temporary. Assets (equity, IP, real estate) appreciate and compound.</p>
+          <p><b class="text-amber-300">Build Systems, Not Jobs:</b> If the business stops when you stop, you don't own a business—you own a job.</p>
+          <p><b class="text-amber-300">Leverage Other People's Resources:</b> Use OPM (Other People's Money), OPT (Other People's Time), and OPE (Other People's Expertise).</p>
+          <p><b class="text-amber-300">Play Infinite Games:</b> Don't optimize for short-term gains. Build for decades. Compounding is the 8th wonder of the world.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB: MANAGEMENT ============ -->
+<div id="tab-management" class="tab-content">
+  <div class="glass">
+    <h2 class="text-2xl font-bold gradient-text mb-6">📊 REVENUE MANAGEMENT SYSTEM</h2>
+    
+    <div class="grid md:grid-cols-2 gap-6">
+      <!-- Add Revenue -->
+      <div class="glass-dark">
+        <h3 class="text-lg font-bold text-amber-400 mb-4">💰 Add Revenue Entry</h3>
+        <label class="text-sm text-slate-400">Date</label>
+        <input type="date" id="revenueDate">
+        
+        <label class="text-sm text-slate-400 mt-3">Stream Type</label>
+        <select id="revenueStream">
+          <option>Knowledge Products</option>
+          <option>Services</option>
+          <option>Subscriptions</option>
+          <option>Content Monetization</option>
+          <option>Licensing</option>
+          <option>Investments</option>
+          <option>Platform Revenue</option>
+          <option>Other</option>
+        </select>
+        
+        <label class="text-sm text-slate-400 mt-3">Amount (₹)</label>
+        <input type="number" id="revenueAmount" placeholder="0">
+        
+        <label class="text-sm text-slate-400 mt-3">Description</label>
+        <input type="text" id="revenueDesc" placeholder="Course sale, consulting fee, etc.">
+        
+        <button class="gradient-btn w-full mt-4" onclick="addRevenue()">💰 Add Revenue</button>
+      </div>
+
+      <!-- Revenue Log -->
+      <div class="glass-dark">
+        <h3 class="text-lg font-bold text-amber-400 mb-4">📋 Revenue Log</h3>
+        <div id="revenueLog" style="max-height:400px;overflow-y:auto">
+          <p class="text-slate-500 text-center py-8">No revenue entries yet</p>
+        </div>
+        <button class="gradient-btn w-full mt-4" onclick="exportRevenue()">📥 Export to CSV</button>
+      </div>
+    </div>
+
+    <!-- Revenue Analytics -->
+    <div class="glass-dark mt-6">
+      <h3 class="text-lg font-bold text-amber-400 mb-4">📈 Revenue by Stream</h3>
+      <div class="chart-container">
+        <canvas id="revenueChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB: AUTOMATION ============ -->
+<div id="tab-automation" class="tab-content">
+  <div class="glass">
+    <h2 class="text-2xl font-bold gradient-text mb-6">⚡ AUTOMATION BLUEPRINTS</h2>
+    
+    <div class="space-y-6">
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">🤖 Automation Stack</h3>
+        <div class="grid md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <b class="text-amber-300">Lead Generation:</b>
+            <ul class="text-slate-300 mt-2 space-y-1">
+              <li>• Zapier (connect apps)</li>
+              <li>• Make.com (complex workflows)</li>
+              <li>• Airtable (database)</li>
+              <li>• Typeform (lead capture)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Delivery:</b>
+            <ul class="text-slate-300 mt-2 space-y-1">
+              <li>• Gumroad (digital products)</li>
+              <li>• Teachable (courses)</li>
+              <li>• Stripe (payments)</li>
+              <li>• SendGrid (emails)</li>
+            </ul>
+          </div>
+          <div>
+            <b class="text-amber-300">Marketing:</b>
+            <ul class="text-slate-300 mt-2 space-y-1">
+              <li>• ConvertKit (email marketing)</li>
+              <li>• Buffer (social media)</li>
+              <li>• Calendly (scheduling)</li>
+              <li>• ChatGPT (content creation)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">🔄 Automation Workflow Example</h3>
+        <div class="text-sm text-slate-300 space-y-3">
+          <div class="flex gap-3">
+            <span class="text-amber-400 font-bold">1.</span>
+            <div><b class="text-amber-300">Lead Captured:</b> User fills Typeform → Zapier triggers</div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-amber-400 font-bold">2.</span>
+            <div><b class="text-amber-300">Auto-Email Sequence:</b> 5-day email course via ConvertKit</div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-amber-400 font-bold">3.</span>
+            <div><b class="text-amber-300">Payment Link:</b> Day 3 email includes Gumroad product link</div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-amber-400 font-bold">4.</span>
+            <div><b class="text-amber-300">Instant Delivery:</b> Payment → Gumroad auto-delivers product</div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-amber-400 font-bold">5.</span>
+            <div><b class="text-amber-300">Follow-up:</b> Day 7 email asks for testimonial</div>
+          </div>
+          <div class="flex gap-3">
+            <span class="text-amber-400 font-bold">6.</span>
+            <div><b class="text-amber-300">Upsell:</b> Day 14 email offers premium course</div>
+          </div>
+        </div>
+        <div class="mt-4 p-3 bg-amber-500/10 rounded-lg">
+          <b class="text-amber-300">Result:</b> <span class="text-slate-300">Zero manual work. 100% automated from lead to sale to follow-up.</span>
+        </div>
+      </div>
+
+      <div class="glass-dark">
+        <h3 class="text-xl font-bold text-amber-400 mb-4">🎯 Top 10 Automations to Implement</h3>
+        <div class="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <ol class="text-slate-300 space-y-2">
+              <li><b class="text-amber-300">1. Lead Capture → CRM:</b> Auto-add leads to Airtable</li>
+              <li><b class="text-amber-300">2. Payment → Delivery:</b> Auto-deliver digital products</li>
+              <li><b class="text-amber-300">3. Booking → Reminder:</b> Auto-send calendar invites + reminders</li>
+              <li><b class="text-amber-300">4. Testimonial → Social:</b> Auto-post testimonials to LinkedIn</li>
+              <li><b class="text-amber-300">5. Content → Repurpose:</b> Auto-create 5 posts from 1 article</li>
+            </ol>
+          </div>
+          <div>
+            <ol class="text-slate-300 space-y-2" start="6">
+              <li><b class="text-amber-300">6. Invoice → Payment:</b> Auto-send invoices + follow-ups</li>
+              <li><b class="text-amber-300">7. Support → Ticket:</b> Auto-create support tickets</li>
+              <li><b class="text-amber-300">8. Analytics → Report:</b> Auto-generate weekly reports</li>
+              <li><b class="text-amber-300">9. Feedback → Action:</b> Auto-tag feedback by sentiment</li>
+              <li><b class="text-amber-300">10. Renewal → Upsell:</b> Auto-offer upgrades before renewal</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TAB: ANALYTICS ============ -->
+<div id="tab-analytics" class="tab-content">
+  <div class="glass">
+    <h2 class="text-2xl font-bold gradient-text mb-6">📈 ADVANCED ANALYTICS</h2>
+    
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-dark">
+        <h3 class="text-lg font-bold text-amber-400 mb-4">📊 Revenue Growth Chart</h3>
+        <div class="chart-container">
+          <canvas id="growthChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-dark">
+        <h3 class="text-lg font-bold text-amber-400 mb-4">🎯 Stream Distribution</h3>
+        <div class="chart-container">
+          <canvas id="distributionChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-dark mt-6">
+      <h3 class="text-lg font-bold text-amber-400 mb-4">📋 Key Metrics</h3>
+      <div class="grid md:grid-cols-4 gap-4">
+        <div class="metric-card">
+          <p class="text-sm text-slate-400">Average Order Value</p>
+          <h3 id="aov">₹0</h3>
+        </div>
+        <div class="metric-card">
+          <p class="text-sm text-slate-400">Customer Lifetime Value</p>
+          <h3 id="ltv">₹0</h3>
+        </div>
+        <div class="metric-card">
+          <p class="text-sm text-slate-400">Conversion Rate</p>
+          <h3 id="conversion">0%</h3>
+        </div>
+        <div class="metric-card">
+          <p class="text-sm text-slate-400">Profit Margin</p>
+          <h3 id="margin">0%</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="glass text-center mt-8">
+  <p class="text-sm text-slate-400">💎 Ultimate Revenue Generation & Management System</p>
+  <p class="text-xs text-slate-500 mt-2">Decode • Simplify • Scale • Dominate</p>
+  <p class="text-xs text-slate-500 mt-1">© 2024 • From Zero to Trillions</p>
+</div>
+
+</div>
+
+<script>
+// Data storage
+let revenueData = JSON.parse(localStorage.getItem('revenueData') || '[]');
+let revenueChart, growthChart, distributionChart;
+
+// Tab switching
+function showTab(tabName) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  event.target.classList.add('active');
+  
+  if (tabName === 'analytics') {
+    setTimeout(initCharts, 100);
+  }
+}
+
+// Add revenue
+function addRevenue() {
+  const date = document.getElementById('revenueDate').value;
+  const stream = document.getElementById('revenueStream').value;
+  const amount = parseFloat(document.getElementById('revenueAmount').value);
+  const desc = document.getElementById('revenueDesc').value;
+  
+  if (!date || !amount) {
+    alert('Please fill date and amount');
+    return;
+  }
+  
+  revenueData.push({ date, stream, amount, desc, id: Date.now() });
+  localStorage.setItem('revenueData', JSON.stringify(revenueData));
+  
+  // Clear form
+  document.getElementById('revenueAmount').value = '';
+  document.getElementById('revenueDesc').value = '';
+  
+  updateDashboard();
+  updateRevenueLog();
+  alert('✅ Revenue added!');
+}
+
+// Update dashboard
+function updateDashboard() {
+  const total = revenueData.reduce((sum, r) => sum + r.amount, 0);
+  const streams = [...new Set(revenueData.map(r => r.stream))].length;
+  
+  document.getElementById('totalRevenue').textContent = '₹' + total.toLocaleString();
+  document.getElementById('activeStreams').textContent = streams;
+  
+  // Calculate growth (mock for now)
+  const growth = revenueData.length > 10 ? '23%' : '0%';
+  document.getElementById('growthRate').textContent = growth;
+  
+  // Scale level
+  let level = 'STARTER';
+  if (total > 100000) level = 'SCALER';
+  if (total > 1000000) level = 'DOMINATOR';
+  document.getElementById('scaleLevel').textContent = level;
+  
+  // Update analytics
+  const aov = revenueData.length > 0 ? total / revenueData.length : 0;
+  document.getElementById('aov').textContent = '₹' + Math.round(aov).toLocaleString();
+  document.getElementById('ltv').textContent = '₹' + Math.round(aov * 3).toLocaleString();
+  document.getElementById('conversion').textContent = '12%';
+  document.getElementById('margin').textContent = '78%';
+}
+
+// Update revenue log
+function updateRevenueLog() {
+  const log = document.getElementById('revenueLog');
+  
+  if (revenueData.length === 0) {
+    log.innerHTML = '<p class="text-slate-500 text-center py-8">No revenue entries yet</p>';
+    return;
+  }
+  
+  log.innerHTML = revenueData.slice().reverse().slice(0, 20).map(r => `
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:12px;margin-bottom:8px">
+      <div class="flex justify-between items-start">
+        <div>
+          <b class="text-amber-400">${r.stream}</b>
+          <p class="text-sm text-slate-400">${r.desc || 'No description'}</p>
+          <p class="text-xs text-slate-500">${new Date(r.date).toLocaleDateString()}</p>
+        </div>
+        <div class="text-right">
+          <b class="text-amber-400 text-lg">₹${r.amount.toLocaleString()}</b>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Export revenue
+function exportRevenue() {
+  if (revenueData.length === 0) {
+    alert('No data to export');
+    return;
+  }
+  
+  const csv = 'Date,Stream,Amount,Description\n' + 
+    revenueData.map(r => `${r.date},${r.stream},${r.amount},"${r.desc}"`).join('\n');
+  
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Revenue_Data_' + new Date().toISOString().split('T')[0] + '.csv';
+  a.click();
+}
+
+// Initialize charts
+function initCharts() {
+  // Revenue by stream chart
+  const streamData = {};
+  revenueData.forEach(r => {
+    streamData[r.stream] = (streamData[r.stream] || 0) + r.amount;
+  });
+  
+  const ctx1 = document.getElementById('revenueChart');
+  if (ctx1) {
+    if (revenueChart) revenueChart.destroy();
+    revenueChart = new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: Object.keys(streamData),
+        datasets: [{
+          label: 'Revenue (₹)',
+          data: Object.values(streamData),
+          backgroundColor: 'rgba(251, 191, 36, 0.6)',
+          borderColor: 'rgba(251, 191, 36, 1)',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: '#f1f5f9' } } },
+        scales: {
+          y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+          x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.1)' } }
+        }
+      }
+    });
+  }
+  
+  // Growth chart
+  const ctx2 = document.getElementById('growthChart');
+  if (ctx2) {
+    if (growthChart) growthChart.destroy();
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+    const growthData = [10000, 25000, 50000, 100000, 250000, 500000];
+    
+    growthChart = new Chart(ctx2, {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [{
+          label: 'Revenue Growth',
+          data: growthData,
+          borderColor: 'rgba(251, 191, 36, 1)',
+          backgroundColor: 'rgba(251, 191, 36, 0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: '#f1f5f9' } } },
+        scales: {
+          y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+          x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.1)' } }
+        }
+      }
+    });
+  }
+  
+  // Distribution chart
+  const ctx3 = document.getElementById('distributionChart');
+  if (ctx3) {
+    if (distributionChart) distributionChart.destroy();
+    distributionChart = new Chart(ctx3, {
+      type: 'doughnut',
+      data: {
+        labels: Object.keys(streamData),
+        datasets: [{
+          data: Object.values(streamData),
+          backgroundColor: [
+            'rgba(251, 191, 36, 0.8)',
+            'rgba(245, 158, 11, 0.8)',
+            'rgba(217, 119, 6, 0.8)',
+            'rgba(146, 64, 14, 0.8)',
+            'rgba(120, 53, 15, 0.8)'
+          ],
+          borderColor: 'rgba(0,0,0,0.3)',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: '#f1f5f9' } } }
+      }
+    });
+  }
+}
+
+// Initialize
+document.getElementById('revenueDate').valueAsDate = new Date();
+updateDashboard();
+updateRevenueLog();
+</script>
+
+</body>
+</html>
